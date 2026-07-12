@@ -6,6 +6,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
   private var sidebarWindow: SidebarWindow?
 
   func applicationDidFinishLaunching(_ notification: Notification) {
+    NSApp.mainMenu = makeMainMenu()
+
     let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     item.button?.image = NSImage(
       systemSymbolName: "waveform", accessibilityDescription: "AI Audio Sidebar")
@@ -15,6 +17,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     let window = SidebarWindow()
     window.orderFrontRegardless()
     sidebarWindow = window
+  }
+
+  /// Never drawn (LSUIElement hides the menu bar), but AppKit still routes key
+  /// equivalents through the main menu, so this is what makes ⌘Q work globally.
+  private func makeMainMenu() -> NSMenu {
+    let mainMenu = NSMenu()
+
+    let appMenuItem = NSMenuItem()
+    mainMenu.addItem(appMenuItem)
+
+    let appMenu = NSMenu()
+    let quitItem = NSMenuItem(
+      title: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+    quitItem.target = NSApp
+    appMenu.addItem(quitItem)
+    appMenuItem.submenu = appMenu
+
+    return mainMenu
   }
 
   private func makeMenu() -> NSMenu {

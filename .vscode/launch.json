@@ -1,0 +1,24 @@
+{
+    "configurations": [
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:myAI}",
+            "name": "Debug myAI",
+            "target": "myAI",
+            "configuration": "debug",
+            "preLaunchTask": "swift: Build Debug myAI"
+        },
+        {
+            "type": "swift",
+            "request": "launch",
+            "args": [],
+            "cwd": "${workspaceFolder:myAI}",
+            "name": "Release myAI",
+            "target": "myAI",
+            "configuration": "release",
+            "preLaunchTask": "swift: Build Release myAI"
+        }
+    ]
+}
